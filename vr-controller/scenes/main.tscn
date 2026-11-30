@@ -1,9 +1,8 @@
 [gd_scene load_steps=11 format=3 uid="uid://pgtq7mny8q3w"]
 
+[ext_resource type="Script" uid="uid://c4rcfy5xv8wx8" path="res://scripts/main.gd" id="1_jyhfs"]
 [ext_resource type="Script" uid="uid://clj46nqxj1iar" path="res://scripts/joy_stick_area.gd" id="1_o5qli"]
 [ext_resource type="Script" uid="uid://omo6pqfwow0y" path="res://scripts/ActionButton.gd" id="2_0wfyh"]
-[ext_resource type="Script" uid="uid://bs7smk1qwg2qi" path="res://scripts/UDPTestReceiver.gd" id="3_sugp2"]
-[ext_resource type="Script" uid="uid://bj2kfumt11opu" path="res://scripts/NetworkManager.gd" id="4_jyhfs"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sgp6g"]
 bg_color = Color(0.21960784, 0.23137255, 0.26666668, 1)
@@ -47,6 +46,9 @@ corner_radius_top_right = 30
 corner_radius_bottom_right = 30
 corner_radius_bottom_left = 30
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tefeu"]
+bg_color = Color(0.3366076, 0.33660764, 0.33660752, 1)
+
 [node name="Main" type="Control"]
 layout_mode = 3
 anchors_preset = 15
@@ -54,6 +56,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_jyhfs")
 
 [node name="Background" type="ColorRect" parent="."]
 layout_mode = 1
@@ -64,107 +67,253 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.09019608, 0.09803922, 0.13725491, 1)
 
-[node name="Content" type="Control" parent="."]
+[node name="Title" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.84900004
+anchor_right = 0.432
+anchor_bottom = 0.91600007
+offset_top = -0.2800293
+offset_right = -0.61901855
+offset_bottom = -0.32800293
+text = "VR CONTROLLER"
+
+[node name="ConnectionStatus" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.88900006
+anchor_right = 0.432
+anchor_bottom = 0.95600003
+offset_top = -0.08001709
+offset_right = -0.61901855
+offset_bottom = -0.1281128
+text = "DISCONNECTED"
+
+[node name="JoystickArea" type="Control" parent="."]
+layout_mode = 1
+anchor_left = 0.078
+anchor_top = 0.55600005
+anchor_right = 0.19500001
+anchor_bottom = 0.76400006
+offset_left = 0.15999603
+offset_top = -0.32003784
+offset_right = 0.3999939
+offset_bottom = -0.08001709
+script = ExtResource("1_o5qli")
+
+[node name="JoystickBase" type="Panel" parent="JoystickArea"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_right = 389.0
-offset_bottom = -376.0
 grow_horizontal = 2
 grow_vertical = 2
-
-[node name="Title" type="Label" parent="Content"]
-layout_mode = 0
-offset_top = 613.0
-offset_right = 720.0
-offset_bottom = 636.0
-text = "VR CONTROLLER"
-
-[node name="ConnectionStatus" type="Label" parent="Content"]
-layout_mode = 0
-offset_top = 640.0
-offset_right = 720.0
-offset_bottom = 663.0
-text = "DISCONNECTED"
-
-[node name="JoystickArea" type="Control" parent="Content"]
-anchors_preset = 0
-offset_left = 100.0
-offset_top = 400.0
-offset_right = 280.0
-offset_bottom = 580.0
-script = ExtResource("1_o5qli")
-
-[node name="JoystickBase" type="Panel" parent="Content/JoystickArea"]
-layout_mode = 0
-offset_right = 180.0
-offset_bottom = 180.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_sgp6g")
 
-[node name="JoystickKnob" type="Panel" parent="Content/JoystickArea"]
-layout_mode = 0
-offset_left = 60.0
-offset_top = 60.0
-offset_right = 120.0
-offset_bottom = 120.0
+[node name="JoystickKnob" type="Panel" parent="JoystickArea"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.333
+anchor_top = 0.333
+anchor_right = 0.66700006
+anchor_bottom = 0.66700006
+offset_left = 0.05999756
+offset_top = 0.05999756
+offset_right = -0.060012817
+offset_bottom = -0.060012817
 theme_override_styles/panel = SubResource("StyleBoxFlat_o5qli")
 
-[node name="ActionButtons" type="Control" parent="Content"]
-anchors_preset = 0
-offset_left = 1000.0
-offset_top = 360.0
-offset_right = 1220.0
-offset_bottom = 580.0
+[node name="ActionButtons" type="Control" parent="."]
+layout_mode = 1
+anchor_left = 0.781
+anchor_top = 0.5
+anchor_right = 0.91300005
+anchor_bottom = 0.73300004
+offset_left = 0.3199463
+offset_right = 0.011962891
+offset_bottom = 0.23999023
 
-[node name="ButtonY" type="Button" parent="Content/ActionButtons"]
-layout_mode = 0
-offset_left = 84.0
-offset_right = 144.0
-offset_bottom = 60.0
+[node name="ButtonY" type="Button" parent="ActionButtons"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.38200003
+anchor_right = 0.65500003
+anchor_bottom = 0.273
+offset_left = -0.040008545
+offset_right = -0.1000061
+offset_bottom = -0.060001373
 theme_override_font_sizes/font_size = 22
 theme_override_styles/normal = SubResource("StyleBoxFlat_0wfyh")
 text = "Y"
 script = ExtResource("2_0wfyh")
 button_name = "Y"
 
-[node name="ButtonX" type="Button" parent="Content/ActionButtons"]
-layout_mode = 0
-offset_left = 24.0
-offset_top = 60.0
-offset_right = 84.0
-offset_bottom = 120.0
+[node name="ButtonX" type="Button" parent="ActionButtons"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.109000005
+anchor_top = 0.273
+anchor_right = 0.38200003
+anchor_bottom = 0.545
+offset_left = 0.01999855
+offset_top = -0.060001373
+offset_right = -0.040008545
+offset_bottom = 0.099998474
 theme_override_font_sizes/font_size = 22
 theme_override_styles/normal = SubResource("StyleBoxFlat_sugp2")
 text = "X"
 script = ExtResource("2_0wfyh")
 button_name = "X"
 
-[node name="ButtonB" type="Button" parent="Content/ActionButtons"]
-layout_mode = 0
-offset_left = 144.0
-offset_top = 60.0
-offset_right = 204.0
-offset_bottom = 120.0
+[node name="ButtonB" type="Button" parent="ActionButtons"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.65500003
+anchor_top = 0.273
+anchor_right = 0.92700005
+anchor_bottom = 0.545
+offset_left = -0.1000061
+offset_top = -0.060001373
+offset_right = 0.05999756
+offset_bottom = 0.099998474
 theme_override_font_sizes/font_size = 22
 theme_override_styles/normal = SubResource("StyleBoxFlat_jyhfs")
 text = "B"
 script = ExtResource("2_0wfyh")
 button_name = "B"
 
-[node name="ButtonA" type="Button" parent="Content/ActionButtons"]
-layout_mode = 0
-offset_left = 84.0
-offset_top = 120.0
-offset_right = 144.0
-offset_bottom = 180.0
+[node name="ButtonA" type="Button" parent="ActionButtons"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.38200003
+anchor_top = 0.545
+anchor_right = 0.65500003
+anchor_bottom = 0.818
+offset_left = -0.040008545
+offset_top = 0.099998474
+offset_right = -0.1000061
+offset_bottom = 0.039993286
 theme_override_font_sizes/font_size = 22
 theme_override_styles/normal = SubResource("StyleBoxFlat_tbgi4")
 text = "A"
 script = ExtResource("2_0wfyh")
 
-[node name="UDPTestReceiver" type="Node" parent="."]
-script = ExtResource("3_sugp2")
+[node name="ConnectPanel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.22100002
+anchor_top = 0.2
+anchor_right = 0.81100005
+anchor_bottom = 0.799
+offset_left = 0.11999512
+offset_right = -0.080078125
+offset_bottom = -0.2800293
+theme_override_styles/panel = SubResource("StyleBoxFlat_tefeu")
 
-[node name="NetworkManager" type="Node" parent="."]
-script = ExtResource("4_jyhfs")
+[node name="Label" type="Label" parent="ConnectPanel"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.46124506
+anchor_top = 0.036640372
+anchor_right = 0.576245
+anchor_bottom = 0.09064037
+offset_left = -0.24002075
+offset_top = 0.20799923
+offset_right = -0.06500244
+offset_bottom = -0.06600189
+text = "Connect To"
+metadata/_edit_use_anchors_ = true
+
+[node name="Label2" type="Label" parent="ConnectPanel"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.264
+anchor_top = 0.25300002
+anchor_right = 0.379
+anchor_bottom = 0.30600002
+offset_left = -0.31999207
+offset_top = -0.043006897
+offset_right = -0.14501953
+offset_bottom = 0.113983154
+text = "IP Address"
+
+[node name="Label3" type="Label" parent="ConnectPanel"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.264
+anchor_top = 0.5267819
+anchor_right = 0.37900004
+anchor_bottom = 0.57978195
+offset_left = -0.31999207
+offset_top = -0.043006897
+offset_right = -0.14501953
+offset_bottom = 0.113983154
+text = "Port"
+metadata/_edit_use_anchors_ = true
+
+[node name="close_connect" type="Button" parent="ConnectPanel"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.95500004
+anchor_top = 0.007
+anchor_right = 0.99100006
+anchor_bottom = 0.079
+offset_left = -0.025024414
+offset_top = -0.017000198
+offset_right = -0.20501709
+offset_bottom = -0.048999786
+text = " X "
+
+[node name="ip_input" type="LineEdit" parent="ConnectPanel"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.26200002
+anchor_top = 0.32700002
+anchor_right = 0.777
+anchor_bottom = 0.448
+offset_left = 0.18998718
+offset_top = 0.06298828
+offset_right = 0.36499023
+offset_bottom = -0.088012695
+text = "127.0.0.1"
+
+[node name="port_input" type="LineEdit" parent="ConnectPanel"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.26200002
+anchor_top = 0.61006266
+anchor_right = 0.777
+anchor_bottom = 0.73106265
+offset_left = 0.18998718
+offset_top = 0.06298828
+offset_right = 0.36499023
+offset_bottom = -0.088012695
+text = "4242"
+metadata/_edit_use_anchors_ = true
+
+[node name="enter_connect" type="Button" parent="ConnectPanel"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.808
+anchor_top = 0.84000003
+anchor_right = 0.90300006
+anchor_bottom = 0.91200006
+offset_left = -0.040039063
+offset_top = -0.040008545
+offset_right = 0.23498535
+offset_bottom = -0.072021484
+text = "Enter
+"
+
+[node name="open_connect" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.9109375
+anchor_top = 0.043055557
+anchor_right = 0.96700007
+anchor_bottom = 0.086
+offset_right = 0.2397461
+offset_bottom = 0.07999802
+text = "Connect
+"
+metadata/_edit_use_anchors_ = true

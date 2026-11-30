@@ -1,8 +1,6 @@
 
 extends Control
 
-@onready var network_manager = get_node("/root/Main/NetworkManager")
-
 @export var joystick_radius: float = 60.0
 
 @onready var knob: Control = $JoystickKnob
@@ -50,10 +48,8 @@ func update_joystick(touch_position: Vector2) -> void:
 	joystick_vector = direction / joystick_radius
 	var angle = atan2(joystick_vector.y, joystick_vector.x)
 	
-	network_manager.send_controller_data({
+	GlobalState.send_controller_data({
 	"type": "joystick",
-	"x": joystick_vector.x,
-	"y": joystick_vector.y,
 	"angle": angle
 	})
 	
@@ -63,10 +59,8 @@ func update_joystick(touch_position: Vector2) -> void:
 func reset_joystick() -> void:
 	joystick_vector = Vector2.ZERO
 
-	network_manager.send_controller_data({
+	GlobalState.send_controller_data({
 		"type": "joystick",
-		"x": 0.0,
-		"y": 0.0,
 		"angle": 0.0
 	})
 
